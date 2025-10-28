@@ -1,0 +1,5 @@
+package args
+
+func NewReadArgs(){
+	
+}

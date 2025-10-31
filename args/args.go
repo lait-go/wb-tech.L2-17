@@ -1,5 +1,0 @@
-package args
-
-func NewReadArgs(){
-	
-}

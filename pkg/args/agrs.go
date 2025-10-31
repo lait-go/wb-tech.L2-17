@@ -1,9 +1,19 @@
 package args
 
-import "time"
+import (
+	"flag"
+	"os"
+	"telnet/internal/adapter"
+	"time"
+)
 
-type args struct {
-	Host    string
-	Port    string
-	Timeout time.Duration `default:"10s"`
+
+func NewReadArgs() adapter.Config {
+	arg := os.Args
+
+	return adapter.Config{
+		Host: arg[0],
+		Port: arg[1],
+		Timeout: *flag.Duration("timeout", time.Second, "Установите timeout"),
+	}
 }
